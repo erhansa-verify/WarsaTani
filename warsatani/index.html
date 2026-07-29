@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WarsaTani — Bertani Lebih Cerdas</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#3B6D11;--green-light:#EAF3DE;--green-mid:#639922;--green-dark:#27500A;
+  --amber:#BA7517;--amber-light:#FAEEDA;--amber-mid:#EF9F27;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --gray:#5F5E5A;--gray-light:#F1EFE8;--gray-dark:#2C2C2A;
+  --border:#C0DD97;--white:#fff;
+  --font-head:'Plus Jakarta Sans',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:#2C2C2A;background:#fff;line-height:1.7}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-logo{font-size:21px;font-weight:900;color:var(--green-dark);font-family:var(--font-head);letter-spacing:-.3px}
+.nav-logo span{color:var(--green-mid)}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--gray)}
+.nav-links a{text-decoration:none;color:var(--gray);transition:.2s;font-weight:500}
+.nav-links a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-cta{background:var(--green);color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.2s}
+.nav-cta:hover{background:var(--green-dark)}
+
+/* Hamburger */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--green-dark);border-radius:2px;transition:.3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile nav drawer */
+.mobile-nav{display:none;position:fixed;top:62px;left:0;right:0;background:#fff;border-bottom:2px solid var(--border);padding:20px 5vw 24px;z-index:199;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:12px 0;font-size:16px;font-weight:600;color:var(--gray-dark);text-decoration:none;border-bottom:1px solid var(--gray-light)}
+.mobile-nav a:last-of-type{border-bottom:none;margin-bottom:12px}
+.mobile-nav a:hover{color:var(--green)}
+.mobile-cta-btn{width:100%;background:var(--green);color:#fff;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:none;margin-top:4px}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#EAF3DE 0%,#f6faf0 40%,#fff 70%);
+  padding:70px 5vw 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:92vh
+}
+
+/* SVG Background illustration */
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.5}
+.hero-bg-right{position:absolute;right:-60px;bottom:0;opacity:.12;pointer-events:none}
+
+/* Subtle dot pattern */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,#639922 1px,transparent 1px);
+  background-size:32px 32px;opacity:.08;pointer-events:none
+}
+
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-light);color:var(--amber);font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px;border:1px solid #FAC775}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+.hero h1{font-size:clamp(28px,3.8vw,52px);font-weight:900;color:var(--green-dark);line-height:1.15;margin-bottom:16px;font-family:var(--font-head);letter-spacing:-.5px}
+.hero h1 span{color:var(--green-mid);font-style:italic;font-family:'Lora',serif}
+.hero-sub{font-size:16px;color:var(--gray);margin-bottom:30px;max-width:460px;line-height:1.75}
+.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,109,17,.3)}
+.btn-secondary{background:#fff;color:var(--green);padding:13px 26px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:2px solid var(--green);transition:.2s}
+.btn-secondary:hover{background:var(--green-light);transform:translateY(-2px)}
+.hero-trust{margin-top:24px;font-size:13px;color:var(--gray);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green-mid)}
+
+/* ── APP DEMO ── */
+.app-demo{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 16px 48px rgba(59,109,17,.13);position:relative;z-index:1}
+.mock-bar{display:flex;gap:6px;margin-bottom:14px}
+.mock-dot{width:10px;height:10px;border-radius:50%}
+.demo-input-row{display:flex;gap:8px;margin-bottom:6px}
+.demo-input{flex:1;border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--gray-dark);background:#FAFDF7;outline:none;transition:.2s;font-family:var(--font-body)}
+.demo-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(99,153,34,.12)}
+.demo-select{border:1.5px solid var(--border);border-radius:8px;padding:10px;font-size:13px;color:var(--gray-dark);background:#FAFDF7;outline:none;cursor:pointer;font-family:var(--font-body)}
+.demo-btn{background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;font-family:var(--font-body)}
+.demo-btn:hover{background:var(--green-dark)}
+.demo-btn:disabled{background:#aaa;cursor:not-allowed}
+.demo-hint{font-size:11px;color:var(--gray);margin-bottom:14px}
+.demo-result{display:none}
+.demo-result.show{display:block}
+.demo-loading{display:none;text-align:center;padding:24px;color:var(--gray);font-size:13px}
+.demo-loading.show{display:block}
+.loading-dots span{animation:blink 1.2s infinite}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.demo-label{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:.07em;margin-bottom:8px;text-transform:uppercase}
+.crop-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;background:#FAFDF7;cursor:pointer;transition:.15s}
+.crop-card:hover{border-color:var(--green);background:var(--green-light);transform:translateX(2px)}
+.crop-rank{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.r1{background:#EAF3DE;color:#27500A}.r2{background:#FAEEDA;color:#633806}.r3{background:#F1EFE8;color:#444441}
+.crop-info{flex:1;min-width:0}
+.crop-name{font-size:13px;font-weight:700;color:#2C2C2A}
+.crop-sub{font-size:11px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crop-bar-bg{height:4px;background:#e0e0e0;border-radius:2px;overflow:hidden;margin-top:4px}
+.crop-bar-fill{height:100%;border-radius:2px;transition:width .8s ease}
+.crop-score{font-size:17px;font-weight:800;flex-shrink:0}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;padding:28px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--gray-light);border:none;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray);font-weight:700;transition:.2s}
+.modal-close:hover{background:#ddd}
+.modal-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.modal h3{font-size:18px;font-weight:800;color:var(--green-dark);margin-bottom:6px;font-family:var(--font-head)}
+.modal-score-row{display:flex;align-items:center;gap:12px;margin:16px 0}
+.score-circle{width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.score-big{font-size:22px;font-weight:800;line-height:1}
+.score-label{font-size:10px;font-weight:600}
+.modal-section{font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;margin:16px 0 8px;text-transform:uppercase}
+.modal-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:13px;color:var(--gray-dark);line-height:1.5}
+.modal-icon{flex-shrink:0;margin-top:1px}
+.plan-week{background:var(--green-light);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.plan-week-label{font-size:11px;font-weight:700;color:var(--green);margin-bottom:3px}
+.plan-week-text{font-size:13px;color:var(--gray-dark)}
+.risk-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.risk-low{background:#EAF3DE;color:#27500A}
+.risk-mid{background:#FAEEDA;color:#633806}
+.risk-high{background:#FCEBEB;color:#791F1F}
+
+/* ── SECTIONS ── */
+.problem{
+  background:var(--green-dark);
+  position:relative;overflow:hidden;
+  color:#fff;padding:72px 5vw;text-align:center
+}
+.problem::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(150,196,89,.15) 1px,transparent 1px);
+  background-size:28px 28px;pointer-events:none
+}
+.problem h2{font-size:clamp(20px,3vw,32px);font-weight:800;margin-bottom:36px;color:#fff;position:relative;font-family:var(--font-head)}
+.problem h2 span{color:#97C459}
+.prob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin:0 auto;position:relative}
+.prob-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:24px;text-align:left;cursor:default;transition:.2s;backdrop-filter:blur(4px)}
+.prob-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.prob-icon{font-size:28px;margin-bottom:12px}
+.prob-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.prob-desc{font-size:12px;color:rgba(255,255,255,.62);line-height:1.65}
+
+.how{padding:80px 5vw;background:#fff;position:relative}
+.features{
+  padding:80px 5vw;
+  background:linear-gradient(160deg,#EAF3DE 0%,#f8fdf2 100%);
+  position:relative;overflow:hidden
+}
+.features::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,#639922 1px,transparent 1px);
+  background-size:40px 40px;opacity:.06;pointer-events:none
+}
+.local-section{padding:80px 5vw;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pricing{padding:80px 5vw;background:var(--gray-light);text-align:center}
+
+.section-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:12px;border:1px solid var(--border)}
+.section-title{font-size:clamp(22px,3vw,34px);font-weight:900;color:var(--green-dark);margin-bottom:10px;font-family:var(--font-head);letter-spacing:-.3px}
+.section-sub{font-size:15px;color:var(--gray);margin-bottom:44px;max-width:500px;line-height:1.7}
+
+/* ── STEPS ── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.step{padding:24px;border:1px solid var(--border);border-radius:18px;background:#FAFDF7;transition:.2s;position:relative;overflow:hidden}
+.step::after{content:'';position:absolute;inset:-50%;background:radial-gradient(circle at 100% 100%,rgba(99,153,34,.08),transparent 60%);pointer-events:none}
+.step:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 8px 28px rgba(59,109,17,.1)}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 4px 12px rgba(59,109,17,.25)}
+.step-title{font-size:14px;font-weight:700;color:var(--green-dark);margin-bottom:6px;font-family:var(--font-head)}
+.step-desc{font-size:13px;color:var(--gray);line-height:1.65}
+
+/* ── FEATURES ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;position:relative}
+.feat-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-mid),var(--green-dark));transform:scaleX(0);transition:.3s;transform-origin:left}
+.feat-card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 8px 28px rgba(59,109,17,.1)}
+.feat-card:hover::before{transform:scaleX(1)}
+.feat-icon-wrap{width:44px;height:44px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid var(--border)}
+.feat-title{font-size:14px;font-weight:700;color:var(--green-dark);margin-bottom:6px;font-family:var(--font-head)}
+.feat-desc{font-size:13px;color:var(--gray);line-height:1.65}
+.feat-link{font-size:12px;font-weight:700;color:var(--green-mid);margin-top:10px;display:inline-block}
+
+/* ── LOCAL ── */
+.local-quote{border-left:4px solid var(--green-mid);padding-left:18px;margin:24px 0;background:var(--green-light);padding:16px 16px 16px 20px;border-radius:0 12px 12px 0}
+.local-quote p{font-size:15px;color:var(--gray-dark);font-style:italic;line-height:1.7;font-family:'Lora',serif}
+.local-quote span{display:block;margin-top:8px;font-size:12px;color:var(--gray);font-style:normal;font-weight:700}
+.local-visual{background:var(--green-light);border:1.5px solid var(--border);border-radius:20px;padding:26px}
+.local-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.local-item:last-child{margin:0;padding:0;border:none}
+.local-num{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;box-shadow:0 3px 10px rgba(59,109,17,.25)}
+.local-text-title{font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:3px}
+.local-text-desc{font-size:12px;color:var(--gray);line-height:1.55}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:820px;margin:0 auto}
+.price-card{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px;text-align:left;position:relative;transition:.2s}
+.price-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.price-card.featured{border:2px solid var(--green);box-shadow:0 8px 32px rgba(59,109,17,.15)}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:5px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(59,109,17,.3)}
+.price-tier{font-size:11px;font-weight:800;color:var(--green);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
+.price-amount{font-size:30px;font-weight:900;color:var(--green-dark);margin-bottom:5px;font-family:var(--font-head)}
+.price-amount span{font-size:13px;font-weight:400;color:var(--gray)}
+.price-desc{font-size:12px;color:var(--gray);margin-bottom:20px;line-height:1.55}
+.price-divider{height:1px;background:var(--border);margin-bottom:16px}
+.price-feature{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--gray);margin-bottom:8px}
+.price-check{width:18px;height:18px;border-radius:50%;background:var(--green-light);color:var(--green);font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800}
+.price-btn{width:100%;margin-top:20px;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid var(--green);transition:.2s;font-family:var(--font-body)}
+.price-btn-fill{background:var(--green);color:#fff}.price-btn-fill:hover{background:var(--green-dark)}
+.price-btn-outline{background:#fff;color:var(--green)}.price-btn-outline:hover{background:var(--green-light)}
+
+/* ── CTA ── */
+.cta-section{
+  background:var(--green-dark);
+  padding:80px 5vw;text-align:center;color:#fff;
+  position:relative;overflow:hidden
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(150,196,89,.12) 1px,transparent 1px);
+  background-size:24px 24px
+}
+.cta-section::after{
+  content:'';position:absolute;
+  top:-120px;right:-120px;width:400px;height:400px;
+  border-radius:50%;background:radial-gradient(circle,rgba(150,196,89,.15),transparent 70%);
+  pointer-events:none
+}
+.cta-section h2{font-size:clamp(22px,3.5vw,40px);font-weight:900;margin-bottom:14px;font-family:var(--font-head);position:relative;z-index:1}
+.cta-section p{font-size:15px;color:rgba(255,255,255,.72);margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;position:relative;z-index:1;line-height:1.7}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green-dark);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:.3s;max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── FOOTER ── */
+footer{background:#1A1A1A;color:rgba(255,255,255,.45);text-align:center;padding:24px 5vw;font-size:13px}
+footer span{color:#97C459}
+
+/* ── DEMO SECTION (MOBILE STANDALONE) ── */
+.demo-section-mobile{display:none;padding:48px 5vw;background:linear-gradient(160deg,#EAF3DE 0%,#fff 100%)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:50px 5vw 40px;gap:36px}
+  .app-demo{max-width:100%}
+  .local-section{grid-template-columns:1fr;gap:32px}
+}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  /* Hide hero demo on mobile — shown in standalone section below */
+  .hero .app-demo{display:none}
+  .demo-section-mobile{display:block}
+  .hero{min-height:auto;padding:44px 5vw 36px}
+  .hero h1{font-size:32px}
+  .hero-sub{font-size:15px}
+  .prob-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;max-width:360px}
+  .local-section{grid-template-columns:1fr;padding:56px 5vw}
+  .how,.features,.pricing{padding:56px 5vw}
+  .cta-section{padding:60px 5vw}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center;padding:14px 20px}
+  .hero-cta-row{flex-direction:column}
+}
+
+@media(max-width:480px){
+  .prob-grid{grid-template-columns:1fr}
+  nav{padding:0 16px;height:58px}
+  .nav-logo{font-size:18px}
+  .mobile-nav{top:58px}
+  .toast{left:16px;right:16px;bottom:16px;max-width:none}
+}
+
+/* ===== ABOUT SECTION (embedded — lihat juga assets/css/about-section.css) ===== */
+/* =====================================================================
+   ABOUT SECTION — "Tentang WarsaTani"
+   Menggunakan CSS variables global dari :root index.html:
+   --green --green-light --green-mid --green-dark --amber --amber-light
+   --gray --gray-light --gray-dark --border --font-head --font-body
+   Catatan: aturan yang sama juga di-embed langsung di dalam <style>
+   index.html supaya landing page tetap tampil benar walau file CSS
+   eksternal ini gagal ter-load (mis. saat dibuka dari preview yang
+   tidak menyajikan struktur folder).
+===================================================================== */
+
+.about-section{
+  padding:80px 5vw;
+  background:#fff;
+  display:grid;
+  grid-template-columns:0.85fr 1fr;
+  gap:56px;
+  align-items:center;
+}
+
+/* ── VISUAL SIDE ── */
+.about-visual{position:relative}
+
+/* .about-image sekarang berupa <div> (bukan <img>) dengan background-image.
+   Ini disengaja: kalau URL foto gagal dimuat (mis. tanpa akses internet
+   di preview, atau admin belum unggul foto), kartu tetap tampil rapi
+   berkat gradient + ilustrasi SVG fallback di dalamnya — tidak pernah
+   terlihat "kosong/patah" seperti <img> yang gagal load. */
+.about-image{
+  width:100%;
+  height:420px;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  box-shadow:0 16px 48px rgba(59,109,17,.13);
+  position:relative;
+  overflow:hidden;
+  background-color:var(--green-light);
+  background-image:linear-gradient(155deg,var(--green-light) 0%,#f6faf0 55%,#fff 100%);
+  background-size:cover;
+  background-position:center;
+}
+.about-image-illustration{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+
+.about-visual-badge{
+  position:absolute;top:16px;left:16px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  color:var(--green-dark);font-size:12px;font-weight:700;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--border);
+  font-family:var(--font-head);
+}
+.about-image-badge{
+  position:absolute;bottom:-22px;right:-16px;z-index:2;
+  background:var(--green);color:#fff;
+  border-radius:16px;padding:16px 20px;
+  box-shadow:0 12px 30px rgba(59,109,17,.35);
+  text-align:center;min-width:120px;
+}
+.about-image-badge-num{font-size:24px;font-weight:900;font-family:var(--font-head);line-height:1}
+.about-image-badge-label{font-size:11px;margin-top:4px;opacity:.9;line-height:1.4}
+
+/* ── CONTENT SIDE ── */
+.about-content{padding-left:8px}
+
+.about-mission-list{margin:24px 0}
+.about-mission-item{
+  display:flex;gap:14px;align-items:flex-start;
+  margin-bottom:16px;padding-bottom:16px;
+  border-bottom:1px solid var(--gray-light);
+}
+.about-mission-item:last-child{margin:0;padding:0;border:none}
+.about-mission-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.about-mission-title{font-size:14px;font-weight:700;color:var(--green-dark);margin-bottom:3px;font-family:var(--font-head)}
+.about-mission-desc{font-size:13px;color:var(--gray);line-height:1.6}
+
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:28px;
+  padding-top:24px;border-top:1px solid var(--border);
+}
+.about-stat-value{font-size:26px;font-weight:900;color:var(--green);font-family:var(--font-head);letter-spacing:-.3px}
+.about-stat-label{font-size:11px;color:var(--gray);margin-top:2px;line-height:1.4}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .about-section{grid-template-columns:1fr;gap:40px}
+  .about-image{height:320px}
+}
+@media(max-width:768px){
+  .about-section{padding:56px 5vw 72px}
+  .about-image-badge{right:8px;bottom:-18px;padding:12px 16px}
+  .about-stats{grid-template-columns:1fr 1fr;row-gap:20px}
+}
+@media(max-width:480px){
+  .about-stats{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Warsa<span>Tani</span></div>
+  <div class="nav-links">
+    <a href="#tentang">Tentang</a>
+    <a href="#cara-kerja">Cara Kerja</a>
+    <a href="#fitur">Fitur</a>
+    <a href="#kearifan">Kearifan Lokal</a>
+    <a href="#harga">Harga</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="scrollToDemo()">Coba Gratis</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#tentang" onclick="closeMobileNav()">Tentang</a>
+  <a href="#cara-kerja" onclick="closeMobileNav()">Cara Kerja</a>
+  <a href="#fitur" onclick="closeMobileNav()">Fitur</a>
+  <a href="#kearifan" onclick="closeMobileNav()">Kearifan Lokal</a>
+  <a href="#harga" onclick="closeMobileNav()">Harga</a>
+  <button class="mobile-cta-btn" onclick="closeMobileNav();scrollToDemo()">🌱 Coba Gratis Sekarang</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Decorative SVG background -->
+  <div class="hero-bg">
+    <svg width="100%" height="100%" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax slice">
+      <!-- Rice field waves -->
+      <path d="M600,200 Q640,180 680,200 Q720,220 760,200 Q800,180 840,200" stroke="#639922" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M600,220 Q640,200 680,220 Q720,240 760,220 Q800,200 840,220" stroke="#639922" stroke-width="1.5" fill="none" opacity="0.3"/>
+      <!-- Rice stalks -->
+      <g opacity="0.35">
+        <line x1="620" y1="280" x2="620" y2="160" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="620" cy="155" rx="6" ry="12" fill="#639922" transform="rotate(-15 620 155)"/>
+        <line x1="650" y1="295" x2="650" y2="175" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="650" cy="170" rx="6" ry="12" fill="#639922" transform="rotate(10 650 170)"/>
+        <line x1="680" y1="275" x2="680" y2="155" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="680" cy="150" rx="6" ry="12" fill="#639922" transform="rotate(-8 680 150)"/>
+        <line x1="710" y1="290" x2="710" y2="170" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="710" cy="165" rx="6" ry="12" fill="#639922" transform="rotate(12 710 165)"/>
+        <line x1="740" y1="270" x2="740" y2="150" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="740" cy="145" rx="6" ry="12" fill="#639922" transform="rotate(-5 740 145)"/>
+        <line x1="770" y1="285" x2="770" y2="165" stroke="#639922" stroke-width="1.5"/>
+        <ellipse cx="770" cy="160" rx="6" ry="12" fill="#639922" transform="rotate(15 770 160)"/>
+      </g>
+      <!-- Large leaf decoration -->
+      <g opacity="0.2" transform="translate(700,380)">
+        <path d="M0,0 C30,-80 90,-120 60,-160 C30,-200 -40,-180 -20,-120 C0,-60 0,0 0,0Z" fill="#3B6D11"/>
+        <line x1="0" y1="0" x2="20" y2="-110" stroke="#3B6D11" stroke-width="1.5"/>
+      </g>
+      <!-- Sun/circle motif -->
+      <circle cx="720" cy="80" r="40" stroke="#EF9F27" stroke-width="1.5" fill="none" opacity="0.25"/>
+      <circle cx="720" cy="80" r="25" stroke="#EF9F27" stroke-width="1" fill="none" opacity="0.15"/>
+      <!-- Soil lines at bottom -->
+      <path d="M560,540 Q620,520 680,540 Q740,560 800,540" stroke="#BA7517" stroke-width="2" fill="none" opacity="0.2"/>
+      <path d="M540,560 Q600,545 660,560 Q720,578 780,560" stroke="#BA7517" stroke-width="1.5" fill="none" opacity="0.15"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:1">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span data-cms-key="badge_text">🌱 SaaS AgriTech Indonesia</span>
+    </div>
+    <h1><span data-cms-key="heading_line1">Tanam yang tepat,</span><br><span data-cms-key="heading_line2">bulan yang tepat.</span></h1>
+    <p class="hero-sub" data-cms-key="subtext">Masukkan nama daerah kamu. WarsaTani langsung analisa data cuaca, harga pasar, potensi pembeli, dan wawasan petani senior — dalam satu laporan siap pakai.</p>
+    <div class="hero-cta-row">
+      <button class="btn-primary" onclick="scrollToDemo()" data-cms-key="cta_primary_text">Coba Gratis Sekarang</button>
+      <button class="btn-secondary" onclick="scrollToSection('cara-kerja')" data-cms-key="cta_secondary_text">Lihat Cara Kerja</button>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-dot"></div>
+      <span data-cms-key="trust_text">Gratis untuk 1 daerah &nbsp;·&nbsp; Tidak perlu kartu kredit</span>
+    </div>
+  </div>
+
+  <!-- DEMO (visible on desktop, hidden on mobile) -->
+  <div class="app-demo" id="demo-section">
+    <div class="mock-bar">
+      <div class="mock-dot" style="background:#F09595"></div>
+      <div class="mock-dot" style="background:#EF9F27"></div>
+      <div class="mock-dot" style="background:#97C459"></div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase">Demo Langsung</div>
+    <div class="demo-input-row">
+      <input class="demo-input" id="demo-daerah" type="text" placeholder="Masukkan nama daerah..." value="Pakem"/>
+      <select class="demo-select" id="demo-bulan">
+        <option value="Januari">Jan</option><option value="Februari">Feb</option>
+        <option value="Maret">Mar</option><option value="April">Apr</option>
+        <option value="Mei">Mei</option><option value="Juni" selected>Jun</option>
+        <option value="Juli">Jul</option><option value="Agustus">Agu</option>
+        <option value="September">Sep</option><option value="Oktober">Okt</option>
+        <option value="November">Nov</option><option value="Desember">Des</option>
+      </select>
+    </div>
+    <div class="demo-hint">Coba: Turi, Playen, Delanggu, Kledung, Kejajar, dll — lalu klik Analisa</div>
+    <button class="demo-btn" id="demo-analyze-btn" onclick="runDemo()" style="width:100%;margin-bottom:14px">🔍 Analisa Sekarang</button>
+    <div class="demo-loading" id="demo-loading">
+      <div style="font-size:22px;margin-bottom:8px">🤖</div>
+      <div id="demo-loading-text">Mengambil data BMKG...</div>
+      <div class="loading-dots" style="margin-top:6px"><span>●</span> <span>●</span> <span>●</span></div>
+    </div>
+    <div class="demo-result" id="demo-result">
+      <div class="demo-label" id="result-label">REKOMENDASI KOMODITAS</div>
+      <div id="crop-list"></div>
+      <div style="font-size:11px;color:var(--gray);margin-top:8px;text-align:center">👆 Klik komoditas untuk lihat rencana tanam lengkap</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO STANDALONE (Mobile Only) -->
+<section class="demo-section-mobile" id="demo-section-mobile">
+  <div class="section-tag">Demo Langsung</div>
+  <div class="section-title" style="margin-bottom:6px">Coba analisa daerahmu</div>
+  <div class="section-sub" style="margin-bottom:24px">Gratis, tanpa daftar, langsung hasil</div>
+  <div class="app-demo" style="max-width:100%">
+    <div class="mock-bar">
+      <div class="mock-dot" style="background:#F09595"></div>
+      <div class="mock-dot" style="background:#EF9F27"></div>
+      <div class="mock-dot" style="background:#97C459"></div>
+    </div>
+    <div class="demo-input-row">
+      <input class="demo-input" id="demo-daerah-mobile" type="text" placeholder="Nama daerah..." value="Pakem"/>
+      <select class="demo-select" id="demo-bulan-mobile">
+        <option value="Januari">Jan</option><option value="Februari">Feb</option>
+        <option value="Maret">Mar</option><option value="April">Apr</option>
+        <option value="Mei">Mei</option><option value="Juni" selected>Jun</option>
+        <option value="Juli">Jul</option><option value="Agustus">Agu</option>
+        <option value="September">Sep</option><option value="Oktober">Okt</option>
+        <option value="November">Nov</option><option value="Desember">Des</option>
+      </select>
+    </div>
+    <div class="demo-hint">Coba: Turi, Playen, Delanggu, Kledung, dll</div>
+    <button class="demo-btn" id="demo-analyze-btn-mobile" onclick="runDemoMobile()" style="width:100%;margin-bottom:14px;padding:13px;font-size:14px">🔍 Analisa Sekarang</button>
+    <div class="demo-loading" id="demo-loading-mobile">
+      <div style="font-size:22px;margin-bottom:8px">🤖</div>
+      <div id="demo-loading-text-mobile">Mengambil data BMKG...</div>
+      <div class="loading-dots" style="margin-top:6px"><span>●</span> <span>●</span> <span>●</span></div>
+    </div>
+    <div class="demo-result" id="demo-result-mobile">
+      <div class="demo-label" id="result-label-mobile">REKOMENDASI KOMODITAS</div>
+      <div id="crop-list-mobile"></div>
+      <div style="font-size:11px;color:var(--gray);margin-top:8px;text-align:center">👆 Klik komoditas untuk detail</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION — "Tentang WarsaTani" (lihat components/AboutSection.html) -->
+<section class="about-section" id="tentang">
+  <div class="about-visual">
+    <div class="about-visual-badge" data-cms-key="tag_text">🌾 Tentang Kami</div>
+    <div
+      class="about-image"
+      id="about-image"
+      data-cms-key="image_url"
+      data-cms-bg="true"
+      role="img"
+      aria-label="Ilustrasi lahan pertanian WarsaTani"
+      style="background-image:url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80')"
+    >
+      <svg class="about-image-illustration" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <circle cx="320" cy="70" r="34" stroke="#EF9F27" stroke-width="1.5" fill="none" opacity="0.3"/>
+        <circle cx="320" cy="70" r="20" stroke="#EF9F27" stroke-width="1" fill="none" opacity="0.2"/>
+        <g opacity="0.35">
+          <line x1="80" y1="330" x2="80" y2="230" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="80" cy="222" rx="9" ry="17" fill="#639922" transform="rotate(8 80 222)"/>
+          <line x1="130" y1="350" x2="130" y2="210" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="130" cy="200" rx="10" ry="20" fill="#3B6D11" transform="rotate(-6 130 200)"/>
+          <line x1="180" y1="335" x2="180" y2="235" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="180" cy="226" rx="9" ry="17" fill="#639922" transform="rotate(10 180 226)"/>
+          <line x1="235" y1="345" x2="235" y2="220" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="235" cy="210" rx="10" ry="19" fill="#3B6D11" transform="rotate(-9 235 210)"/>
+          <line x1="285" y1="330" x2="285" y2="245" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="285" cy="236" rx="8" ry="15" fill="#639922" transform="rotate(7 285 236)"/>
+        </g>
+        <path d="M20,360 Q110,335 200,360 Q290,385 380,360" stroke="#BA7517" stroke-width="2.5" fill="none" opacity="0.25"/>
+        <path d="M10,385 Q110,365 210,385 Q300,404 390,385" stroke="#BA7517" stroke-width="2" fill="none" opacity="0.18"/>
+        <g opacity="0.18" transform="translate(60,60)">
+          <path d="M0,0 C22,-58 66,-88 44,-118 C22,-146 -30,-132 -14,-88 C0,-44 0,0 0,0Z" fill="#3B6D11"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-image-badge">
+      <div class="about-image-badge-num" data-cms-key="badge_number">100%</div>
+      <div class="about-image-badge-label" data-cms-key="badge_label">Data Lokal Indonesia</div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-tag">Tentang WarsaTani</div>
+    <h2 class="section-title" data-cms-key="title">
+      Dibangun untuk petani, bukan untuk laporan.
+    </h2>
+    <p class="section-sub" data-cms-key="description" style="margin-bottom:20px">
+      WarsaTani lahir dari keresahan sederhana: data cuaca, harga pasar, dan riwayat hama sebenarnya
+      sudah tersedia — tapi tidak pernah sampai ke tangan petani dalam bentuk yang bisa dipakai.
+      Kami membangun WarsaTani sebagai jembatan antara data resmi (BMKG, BPS, Kemendag) dan
+      kearifan lokal petani senior, lalu mengemasnya jadi satu rekomendasi yang sederhana dan bisa
+      langsung ditindaklanjuti.
+    </p>
+
+    <div class="about-mission-list" id="about-mission-list">
+      <div class="about-mission-item">
+        <div class="about-mission-icon">🎯</div>
+        <div>
+          <div class="about-mission-title" data-cms-key="mission_1_title">Misi Kami</div>
+          <div class="about-mission-desc" data-cms-key="mission_1_desc">
+            Menurunkan risiko gagal panen dan rugi jual dengan rekomendasi berbasis data yang mudah dipahami.
+          </div>
+        </div>
+      </div>
+      <div class="about-mission-item">
+        <div class="about-mission-icon">🤝</div>
+        <div>
+          <div class="about-mission-title" data-cms-key="mission_2_title">Cara Kami Bekerja</div>
+          <div class="about-mission-desc" data-cms-key="mission_2_desc">
+            Menggabungkan data resmi pemerintah dengan wawancara langsung bersama petani senior di tiap daerah.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats" id="about-stats">
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="stat_1_value">4</div>
+        <div class="about-stat-label" data-cms-key="stat_1_label">Sumber Data Resmi</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="stat_2_value">0–100</div>
+        <div class="about-stat-label" data-cms-key="stat_2_label">Skala Skor Komoditas</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="stat_3_value">7</div>
+        <div class="about-stat-label" data-cms-key="stat_3_label">Hari Rencana Mingguan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <h2><span data-cms-key="title_pre">Kenapa petani masih sering </span><span data-cms-key="title_highlight">rugi?</span></h2>
+  <div class="prob-grid" id="problem-cards-grid">
+    <div class="prob-card">
+      <div class="prob-icon">📉</div>
+      <div class="prob-title">Harga Anjlok Saat Panen</div>
+      <div class="prob-desc">Semua nanam komoditas yang sama, pasar banjir stok, harga jatuh. Modal habis, untung nol.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">🌧️</div>
+      <div class="prob-title">Cuaca Makin Tak Terduga</div>
+      <div class="prob-desc">Pola musim berubah. Keputusan tanam yang dulu aman, sekarang bisa jadi bencana.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">🐛</div>
+      <div class="prob-title">Serangan Hama Tak Terantisipasi</div>
+      <div class="prob-desc">Riwayat hama daerah tidak pernah tercatat. Petani selalu bereaksi terlambat.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">📵</div>
+      <div class="prob-title">Data Tersebar, Sulit Diakses</div>
+      <div class="prob-desc">Data BMKG, BPS, Kemendag ada — tapi tidak ada yang mengolahnya khusus untuk petani.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="cara-kerja">
+  <div class="section-tag" data-cms-key="tag">Cara Kerja</div>
+  <div class="section-title" data-cms-key="title">Sesederhana itu.</div>
+  <p class="section-sub" data-cms-key="subtitle">Tidak perlu melek data. Tidak perlu baca laporan panjang.</p>
+  <div class="steps" id="how-steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Masukkan Nama Daerah</div>
+      <div class="step-desc">Ketik nama kabupaten atau kecamatan dan pilih bulan target tanam. Hanya itu.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">AI Kerja Otomatis</div>
+      <div class="step-desc">Sistem kumpulkan data cuaca, harga pasar, potensi pembeli, hama, dan wawasan petani senior secara otomatis.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Dapatkan Laporan Lengkap</div>
+      <div class="step-desc">Rekomendasi komoditas, jadwal tanam mingguan, prediksi panen, dan analisa pasar — siap digunakan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="fitur">
+  <div class="section-tag" data-cms-key="tag">Fitur Unggulan</div>
+  <div class="section-title" data-cms-key="title">Satu platform, semua yang kamu butuhkan.</div>
+  <p class="section-sub" data-cms-key="subtitle">Dirancang untuk petani, penyuluh, dan koperasi tani.</p>
+  <div class="feat-grid" id="features-grid">
+    <div class="feat-card" onclick="showFeatureInfo('score')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">🎯</span></div>
+      <div class="feat-title">Crop Opportunity Score</div>
+      <div class="feat-desc">Setiap komoditas diberi skor 0–100 berdasarkan analisa multi-faktor: cuaca, pasar, hama, dan populasi.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureInfo('plan')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">📅</span></div>
+      <div class="feat-title">Rencana Tanam Mingguan</div>
+      <div class="feat-desc">Jadwal dari persiapan lahan, tanam, perawatan, hingga prediksi waktu dan volume panen.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureInfo('market')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">🏪</span></div>
+      <div class="feat-title">Analisa Pasar Lokal</div>
+      <div class="feat-desc">Mapping pasar, restoran, dan catering di sekitar wilayah kamu dengan estimasi permintaan.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureInfo('alert')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">⚠️</span></div>
+      <div class="feat-title">Alert Risiko Hama</div>
+      <div class="feat-desc">Notifikasi dini berdasarkan riwayat hama daerah dan kondisi cuaca pemicu.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureInfo('pdf')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">📄</span></div>
+      <div class="feat-title">Laporan PDF Siap Unduh</div>
+      <div class="feat-desc">Laporan lengkap untuk dokumentasi, dibagikan ke poktan, atau dilampirkan ke pengajuan KUR.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureInfo('local')">
+      <div class="feat-icon-wrap"><span style="font-size:22px">🧓</span></div>
+      <div class="feat-title">Kearifan Lokal Terintegrasi</div>
+      <div class="feat-desc">Wawasan petani senior dari wilayah kamu diintegrasikan langsung ke dalam analisa AI.</div>
+      <div class="feat-link">Pelajari lebih lanjut →</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL WISDOM -->
+<section class="local-section" id="kearifan">
+  <div>
+    <div class="section-tag" data-cms-key="tag">Pembeda Kami</div>
+    <div class="section-title" data-cms-key="title">AI yang belajar dari petani senior.</div>
+    <p data-cms-key="description" style="font-size:15px;color:var(--gray);line-height:1.75;margin-bottom:12px">Data dari server saja tidak cukup. Petani senior punya pengetahuan yang tidak ada di internet mana pun — dan kami pastikan pengetahuan itu tidak ikut hilang.</p>
+    <div class="local-quote">
+      <p data-cms-key="quote_text">"Kalau pohon asem sudah mulai mrontok daunnya, itu tandanya musim kemarau tinggal seminggu lagi. Sudah puluhan tahun tidak pernah meleset."</p>
+      <span data-cms-key="quote_author">— Pak Slamet, petani senior 34 tahun, Gunung Kidul</span>
+    </div>
+    <p data-cms-key="note_text" style="font-size:13px;color:var(--gray);margin-top:8px">Pengetahuan seperti ini kami kumpulkan lewat wawancara langsung, digitalisasi, dan integrasikan ke sistem analisa WarsaTani.</p>
+  </div>
+  <div class="local-visual">
+    <div data-cms-key="layers_title" style="font-size:12px;font-weight:800;color:var(--green-dark);margin-bottom:16px;letter-spacing:.05em;text-transform:uppercase">Lapisan Data WarsaTani</div>
+    <div id="local-layers-grid">
+      <div class="local-item">
+        <div class="local-num">1</div>
+        <div>
+          <div class="local-text-title">Data Digital (AI)</div>
+          <div class="local-text-desc">BMKG · BPS · Kemendag · Google Places · OSM</div>
+        </div>
+      </div>
+      <div class="local-item">
+        <div class="local-num">2</div>
+        <div>
+          <div class="local-text-title">Kearifan Lokal (Wawancara)</div>
+          <div class="local-text-desc">Tanda alam · Siklus tanam tradisional · Varietas lokal unggul</div>
+        </div>
+      </div>
+      <div class="local-item">
+        <div class="local-num">3</div>
+        <div>
+          <div class="local-text-title">Validasi Silang AI</div>
+          <div class="local-text-desc">AI menggabungkan keduanya — hasilkan rekomendasi lebih akurat dari data mana pun secara terpisah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="harga">
+  <div class="section-tag" data-cms-key="tag">Harga</div>
+  <div class="section-title" data-cms-key="title">Mulai gratis. Bayar kalau sudah merasakan manfaatnya.</div>
+  <p class="section-sub" data-cms-key="subtitle" style="margin:8px auto 40px;text-align:center">Tanpa kontrak. Bisa upgrade atau cancel kapan saja.</p>
+  <div class="price-grid" id="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">GRATIS</div>
+      <div class="price-amount">Rp 0 <span>/ bulan</span></div>
+      <div class="price-desc">Untuk petani yang baru mau coba.</div>
+      <div class="price-divider"></div>
+      <div class="price-feature"><div class="price-check">✓</div>1 daerah per bulan</div>
+      <div class="price-feature"><div class="price-check">✓</div>3 rekomendasi komoditas</div>
+      <div class="price-feature"><div class="price-check">✓</div>Analisa cuaca & harga dasar</div>
+      <button class="price-btn price-btn-outline" onclick="showToast('Akun gratis berhasil dibuat! Selamat datang di WarsaTani ')">Mulai Gratis</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">PALING POPULER</div>
+      <div class="price-tier">PRO</div>
+      <div class="price-amount">Rp 79.000 <span>/ bulan</span></div>
+      <div class="price-desc">Untuk petani yang serius tingkatkan hasil panen.</div>
+      <div class="price-divider"></div>
+      <div class="price-feature"><div class="price-check">✓</div>Semua daerah, tidak terbatas</div>
+      <div class="price-feature"><div class="price-check">✓</div>Laporan PDF siap unduh</div>
+      <div class="price-feature"><div class="price-check">✓</div>Alert hama real-time</div>
+      <div class="price-feature"><div class="price-check">✓</div>Kearifan lokal terintegrasi</div>
+      <button class="price-btn price-btn-fill" onclick="showToast('Mengarahkan ke halaman pembayaran Pro... 🚀')">Mulai Pro</button>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">KOPERASI / DINAS</div>
+      <div class="price-amount">Custom <span>/ tahun</span></div>
+      <div class="price-desc">Untuk koperasi tani, PPL, dan Dinas Pertanian.</div>
+      <div class="price-divider"></div>
+      <div class="price-feature"><div class="price-check">✓</div>Multi-pengguna tak terbatas</div>
+      <div class="price-feature"><div class="price-check">✓</div>Dashboard wilayah</div>
+      <div class="price-feature"><div class="price-check">✓</div>Laporan agregat kabupaten</div>
+      <div class="price-feature"><div class="price-check">✓</div>Dedicated support</div>
+      <button class="price-btn price-btn-outline" onclick="showToast('Tim kami akan menghubungi kamu dalam 1x24 jam 📞')">Hubungi Kami</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 data-cms-key="title">Bertani bukan soal keberuntungan lagi.</h2>
+  <p data-cms-key="subtitle">Sekarang soal informasi. Dan informasinya ada di WarsaTani.</p>
+  <button class="btn-primary" style="font-size:15px;padding:14px 32px;margin:0 auto;display:inline-flex" onclick="scrollToDemo()" data-cms-key="button_text">Coba WarsaTani Gratis →</button>
+  <p data-cms-key="footnote" style="margin-top:14px;font-size:12px;color:rgba(255,255,255,.4);margin-bottom:0">Gratis · Tanpa kartu kredit · Bisa langsung dipakai</p>
+</section>
+
+<footer data-cms-key="text">© 2025 <span>WarsaTani</span> · Platform SaaS AgriTech Indonesia · Dibuat oleh Mahasiswa Informatika</footer>
+
+<!-- MODAL DETAIL KOMODITAS -->
+<div class="modal-overlay" id="crop-modal" onclick="closeCropModal(event)">
+  <div class="modal" id="crop-modal-content">
+    <button class="modal-close" onclick="document.getElementById('crop-modal').classList.remove('show')">✕</button>
+    <div class="modal-tag" id="m-tag">Rekomendasi #1</div>
+    <h3 id="m-name">Cabai Merah</h3>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:4px" id="m-daerah">Gunung Kidul · Juni 2025</p>
+    <div class="modal-score-row">
+      <div class="score-circle" id="m-score-circle">
+        <div class="score-big" id="m-score-num">87</div>
+        <div class="score-label" id="m-score-lbl">SKOR</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:4px">Peluang Tanam Sangat Baik</div>
+        <div style="font-size:12px;color:var(--gray)" id="m-summary">Kondisi cuaca mendukung, harga sedang naik, dan risiko hama rendah bulan ini.</div>
+      </div>
+    </div>
+    <div class="modal-section">📊 FAKTOR ANALISA</div>
+    <div id="m-factors"></div>
+    <div class="modal-section">📅 RENCANA TANAM</div>
+    <div id="m-plan"></div>
+    <div class="modal-section">🏪 POTENSI PASAR</div>
+    <div id="m-market"></div>
+    <div class="modal-section">🧓 KEARIFAN LOKAL</div>
+    <div id="m-local"></div>
+  </div>
+</div>
+
+<!-- MODAL FITUR -->
+<div class="modal-overlay" id="feat-modal" onclick="closeFeatModal(event)">
+  <div class="modal" id="feat-modal-content">
+    <button class="modal-close" onclick="document.getElementById('feat-modal').classList.remove('show')">✕</button>
+    <div style="font-size:36px;margin-bottom:12px" id="f-icon"></div>
+    <h3 id="f-title" style="font-size:18px;font-weight:800;color:var(--green-dark);margin-bottom:10px"></h3>
+    <p id="f-desc" style="font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:16px"></p>
+    <div id="f-detail"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  // Jembatan: dummy-regions.js pakai ES module (export), tapi script demo
+  // di bawah ini masih classic script (karena onclick="..." di HTML perlu
+  // fungsi global). Jadi dataset-nya ditempel ke window di sini dulu.
+  import { getDummyRegion } from './assets/js/data/dummy-regions.js';
+  window.getDummyRegion = getDummyRegion;
+</script>
+
+<script>
+/* ── DATA ──
+   Sumber data demo analisa: dataset dummy 25 kecamatan (DIY & Jawa
+   Tengah) di assets/js/data/dummy-regions.js — lihat README.md di folder
+   yang sama untuk daftar lengkap kecamatan dan catatan bahwa ini data
+   dummy/karangan, bukan data BMKG/BPS/Kemendag asli.
+*/
+function getDaerahData(d) {
+  if (!window.getDummyRegion) {
+    // Fallback kalau module belum sempat load (harusnya nyaris tidak
+    // pernah terjadi karena fungsi ini baru dipanggil saat user klik).
+    return { kecamatan: d, crops: [] };
+  }
+  const region = window.getDummyRegion(d);
+  // Salin kutipan kearifan lokal daerah ke tiap komoditas (showCropModal
+  // butuh field `local` per-crop).
+  return {
+    ...region,
+    crops: region.crops.map((c) => ({ ...c, local: c.local || region.local })),
+  };
+}
+
+
+/* DESKTOP DEMO */
+function runDemo(){
+  _runDemoCore(
+    document.getElementById('demo-daerah').value||'Daerah Anda',
+    document.getElementById('demo-bulan').value,
+    'demo-analyze-btn','demo-loading','demo-loading-text',
+    'demo-result','result-label','crop-list'
+  );
+}
+
+/* MOBILE DEMO */
+function runDemoMobile(){
+  _runDemoCore(
+    document.getElementById('demo-daerah-mobile').value||'Daerah Anda',
+    document.getElementById('demo-bulan-mobile').value,
+    'demo-analyze-btn-mobile','demo-loading-mobile','demo-loading-text-mobile',
+    'demo-result-mobile','result-label-mobile','crop-list-mobile'
+  );
+}
+
+function _runDemoCore(daerah,bulan,btnId,loadingId,loadingTextId,resultId,labelId,listId){
+  const btn=document.getElementById(btnId);
+  const loading=document.getElementById(loadingId);
+  const result=document.getElementById(resultId);
+  const steps=['Mengambil data BMKG '+daerah+'...','Cek harga pasar Kemendag...','Analisa riwayat hama...','Hitung potensi pasar lokal...','Membaca kearifan lokal petani senior...','Menyusun rekomendasi...'];
+  result.classList.remove('show');
+  loading.classList.add('show');
+  btn.disabled=true;
+  let si=0;
+  const iv=setInterval(()=>{
+    if(si<steps.length){document.getElementById(loadingTextId).textContent=steps[si];si++;}
+    else{clearInterval(iv);_showResult(daerah,bulan,labelId,listId);loading.classList.remove('show');btn.disabled=false;result.classList.add('show');}
+  },600);
+}
+
+function _showResult(daerah,bulan,labelId,listId){
+  const data=getDaerahData(daerah);
+  const displayName = data.kecamatan && data.kabupaten && data.kabupaten !== '-'
+    ? `${data.kecamatan}, ${data.kabupaten}`
+    : daerah;
+  document.getElementById(labelId).textContent='REKOMENDASI — '+displayName.toUpperCase()+', '+bulan.toUpperCase();
+  const list=document.getElementById(listId);
+  list.innerHTML='';
+  data.crops.forEach((c,i)=>{
+    const cls=i===0?'r1':i===1?'r2':'r3';
+    const div=document.createElement('div');
+    div.className='crop-card';
+    div.innerHTML=`<div class="crop-rank ${cls}">${i+1}</div>
+      <div class="crop-info">
+        <div class="crop-name">${c.icon ? c.icon+' ' : ''}${c.name}</div>
+        <div class="crop-sub">${c.summary.substring(0,55)}...</div>
+        <div class="crop-bar-bg"><div class="crop-bar-fill" style="width:0;background:${c.color}" data-w="${c.score}"></div></div>
+      </div>
+      <div class="crop-score" style="color:${c.color}">${c.score}</div>`;
+    div.onclick=()=>showCropModal(c,i+1,displayName,bulan);
+    list.appendChild(div);
+  });
+  setTimeout(()=>{document.querySelectorAll('.crop-bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});},100);
+}
+
+function showCropModal(c,rank,daerah,bulan){
+  document.getElementById('m-tag').textContent='Rekomendasi #'+rank;
+  document.getElementById('m-name').textContent=c.name;
+  document.getElementById('m-daerah').textContent=daerah+' · '+bulan+' 2025';
+  document.getElementById('m-score-num').textContent=c.score;
+  const sc=document.getElementById('m-score-circle');
+  sc.style.background=rank===1?'#EAF3DE':rank===2?'#FAEEDA':'#F1EFE8';
+  sc.style.color=c.color;
+  document.getElementById('m-score-lbl').style.color=c.color;
+  document.getElementById('m-summary').textContent=c.summary;
+  document.getElementById('m-factors').innerHTML=c.factors.map(f=>`<div class="modal-row"><span class="modal-icon">${f.icon}</span><span style="flex:1;font-weight:600">${f.label}</span><span class="risk-badge ${f.cls}">${f.val}</span></div>`).join('');
+  document.getElementById('m-plan').innerHTML=c.plan.map(p=>`<div class="plan-week"><div class="plan-week-label">${p.w}</div><div class="plan-week-text">${p.t}</div></div>`).join('');
+  document.getElementById('m-market').innerHTML=`<div class="modal-row"><span class="modal-icon">📍</span><span>${c.market}</span></div>`;
+  document.getElementById('m-local').innerHTML=`<div class="modal-row"><span class="modal-icon">🧓</span><span style="font-style:italic">${c.local}</span></div>`;
+  document.getElementById('crop-modal').classList.add('show');
+}
+
+function closeCropModal(e){if(e.target===document.getElementById('crop-modal'))document.getElementById('crop-modal').classList.remove('show');}
+
+/* FEATURE MODAL */
+const FEAT={
+  score:{icon:'🎯',title:'Crop Opportunity Score',desc:'Setiap komoditas dinilai menggunakan algoritma multi-faktor yang menggabungkan data cuaca, harga pasar, riwayat hama, dan potensi permintaan lokal menjadi satu angka 0–100 yang mudah dipahami.',
+    detail:`<div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:10px">KOMPONEN SKOR</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px">🌤️ <b>Cuaca (25%)</b> — kesesuaian prakiraan BMKG dengan kebutuhan tanaman</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px">💰 <b>Harga Pasar (25%)</b> — tren harga komoditas dari Panel Harga Kemendag</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px">🐛 <b>Risiko Hama (25%)</b> — riwayat hama daerah bulan yang sama tahun sebelumnya</div>
+    <div style="font-size:13px;color:var(--gray)">🏪 <b>Potensi Pasar (25%)</b> — jumlah pasar, restoran, dan populasi sekitar</div></div>`},
+  plan:{icon:'📅',title:'Rencana Tanam Mingguan',desc:'Sistem menghasilkan jadwal tanam yang spesifik per komoditas, mulai dari persiapan lahan hingga prediksi panen, disesuaikan dengan kondisi daerah dan bulan yang dipilih.',
+    detail:`<div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:10px">ISI RENCANA TANAM</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">✅ Jadwal aktivitas mingguan dari persiapan hingga panen</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">✅ Estimasi kebutuhan pupuk dan pestisida</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">✅ Prediksi waktu dan volume panen</div>
+    <div style="font-size:13px;color:var(--gray)">✅ Tips perawatan spesifik per kondisi cuaca bulan itu</div></div>`},
+  market:{icon:'🏪',title:'Analisa Pasar Lokal',desc:'WarsaTani memetakan seluruh titik penjualan dan permintaan di sekitar daerahmu — dari pasar tradisional, warteg, hingga catering — untuk memperkirakan seberapa besar pasar yang bisa kamu akses.',
+    detail:`<div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:10px">SUMBER DATA PASAR</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">📍 Google Places API — pasar, restoran, warung</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">🗺️ OpenStreetMap — data geospasial pasar lokal</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">👥 BPS — data populasi untuk estimasi konsumsi</div>
+    <div style="font-size:13px;color:var(--gray)">💱 Kemendag — harga referensi komoditas harian</div></div>`},
+  alert:{icon:'⚠️',title:'Alert Risiko Hama',desc:'Sistem memberikan peringatan dini berdasarkan pola hama historis di daerahmu dan kondisi cuaca yang memicu perkembangan hama tertentu, sehingga kamu bisa bertindak sebelum serangan terjadi.',
+    detail:`<div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:#633806;margin-bottom:10px">LEVEL RISIKO</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px"><span class="risk-badge risk-low">Rendah</span> — Aman tanam, pantau rutin</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:6px"><span class="risk-badge risk-mid">Sedang</span> — Siapkan pestisida, semprot preventif</div>
+    <div style="font-size:13px;color:var(--gray)"><span class="risk-badge risk-high">Tinggi</span> — Pertimbangkan komoditas lain atau tunda tanam</div></div>`},
+  pdf:{icon:'📄',title:'Laporan PDF Siap Unduh',desc:'Seluruh hasil analisa dikemas dalam laporan PDF profesional yang bisa disimpan, dibagikan ke anggota kelompok tani, atau dilampirkan saat mengajukan kredit usaha ke bank.',
+    detail:`<div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:10px">ISI LAPORAN PDF</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">📊 Crop Opportunity Score semua komoditas</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">📅 Rencana tanam lengkap</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">🏪 Analisa pasar dan estimasi pendapatan</div>
+    <div style="font-size:13px;color:var(--gray)">🧓 Catatan kearifan lokal petani senior</div></div>`},
+  local:{icon:'🧓',title:'Kearifan Lokal Terintegrasi',desc:'WarsaTani mengumpulkan pengetahuan petani senior melalui wawancara langsung, mendigitalisasinya, dan mengintegrasikan wawasan tersebut ke dalam setiap laporan analisa sebagai lapisan validasi tambahan.',
+    detail:`<div style="background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:700;color:var(--green-dark);margin-bottom:10px">JENIS PENGETAHUAN YANG DIKUMPULKAN</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">🌿 Tanda alam sebagai prediktor cuaca</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">📆 Siklus tanam turun-temurun per wilayah</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:5px">🌾 Varietas lokal unggulan yang terbukti</div>
+    <div style="font-size:13px;color:var(--gray)">🐛 Cara mengenali dan mengatasi hama secara alami</div></div>`}
+};
+
+function showFeatureInfo(key){
+  const f=FEAT[key];
+  document.getElementById('f-icon').textContent=f.icon;
+  document.getElementById('f-title').textContent=f.title;
+  document.getElementById('f-desc').textContent=f.desc;
+  document.getElementById('f-detail').innerHTML=f.detail;
+  document.getElementById('feat-modal').classList.add('show');
+}
+function closeFeatModal(e){if(e.target===document.getElementById('feat-modal'))document.getElementById('feat-modal').classList.remove('show');}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+function scrollToDemo(){
+  const isMobile=window.innerWidth<=768;
+  const target=isMobile?document.getElementById('demo-section-mobile'):document.getElementById('demo-section');
+  target.scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    const inp=isMobile?document.getElementById('demo-daerah-mobile'):document.getElementById('demo-daerah');
+    if(inp)inp.focus();
+  },600);
+}
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+/* Mobile nav */
+function toggleMobileNav(){
+  const nav=document.getElementById('mobile-nav');
+  const btn=document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeMobileNav(){
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* Close mobile nav when clicking outside */
+document.addEventListener('click',e=>{
+  const nav=document.getElementById('mobile-nav');
+  const btn=document.getElementById('hamburger');
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target)){closeMobileNav();}
+});
+
+/* Keyboard support */
+document.getElementById('demo-daerah').addEventListener('keydown',e=>{if(e.key==='Enter')runDemo();});
+document.getElementById('demo-daerah-mobile').addEventListener('keydown',e=>{if(e.key==='Enter')runDemoMobile();});
+
+/* Init both demos */
+window.onload=()=>{runDemo();runDemoMobile();};
+</script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

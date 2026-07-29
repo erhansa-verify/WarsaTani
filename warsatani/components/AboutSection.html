@@ -1,0 +1,95 @@
+<!-- ===================================================================
+  ABOUT SECTION — "Tentang WarsaTani"
+  Ditempatkan setelah Hero Section, sebelum Demo/Problem Section.
+  Seluruh teks & angka statistik memiliki [data-cms-key] agar dapat
+  di-render ulang secara dinamis oleh landingService.js (Supabase).
+=================================================================== -->
+<section class="about-section" id="tentang">
+  <div class="about-visual">
+    <div class="about-visual-badge" data-cms-key="about_tag">🌾 Tentang Kami</div>
+    <div
+      class="about-image"
+      id="about-image"
+      data-cms-key="about_image_url"
+      role="img"
+      aria-label="Ilustrasi lahan pertanian WarsaTani"
+      style="background-image:url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80')"
+    >
+      <svg class="about-image-illustration" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <circle cx="320" cy="70" r="34" stroke="#EF9F27" stroke-width="1.5" fill="none" opacity="0.3"/>
+        <circle cx="320" cy="70" r="20" stroke="#EF9F27" stroke-width="1" fill="none" opacity="0.2"/>
+        <g opacity="0.35">
+          <line x1="80" y1="330" x2="80" y2="230" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="80" cy="222" rx="9" ry="17" fill="#639922" transform="rotate(8 80 222)"/>
+          <line x1="130" y1="350" x2="130" y2="210" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="130" cy="200" rx="10" ry="20" fill="#3B6D11" transform="rotate(-6 130 200)"/>
+          <line x1="180" y1="335" x2="180" y2="235" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="180" cy="226" rx="9" ry="17" fill="#639922" transform="rotate(10 180 226)"/>
+          <line x1="235" y1="345" x2="235" y2="220" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="235" cy="210" rx="10" ry="19" fill="#3B6D11" transform="rotate(-9 235 210)"/>
+          <line x1="285" y1="330" x2="285" y2="245" stroke="#639922" stroke-width="2"/>
+          <ellipse cx="285" cy="236" rx="8" ry="15" fill="#639922" transform="rotate(7 285 236)"/>
+        </g>
+        <path d="M20,360 Q110,335 200,360 Q290,385 380,360" stroke="#BA7517" stroke-width="2.5" fill="none" opacity="0.25"/>
+        <path d="M10,385 Q110,365 210,385 Q300,404 390,385" stroke="#BA7517" stroke-width="2" fill="none" opacity="0.18"/>
+        <g opacity="0.18" transform="translate(60,60)">
+          <path d="M0,0 C22,-58 66,-88 44,-118 C22,-146 -30,-132 -14,-88 C0,-44 0,0 0,0Z" fill="#3B6D11"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-image-badge">
+      <div class="about-image-badge-num" data-cms-key="about_badge_number">100%</div>
+      <div class="about-image-badge-label" data-cms-key="about_badge_label">Data Lokal Indonesia</div>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-tag">Tentang WarsaTani</div>
+    <h2 class="section-title" data-cms-key="about_title">
+      Dibangun untuk petani, bukan untuk laporan.
+    </h2>
+    <p class="section-sub" data-cms-key="about_description" style="margin-bottom:20px">
+      WarsaTani lahir dari keresahan sederhana: data cuaca, harga pasar, dan riwayat hama sebenarnya
+      sudah tersedia — tapi tidak pernah sampai ke tangan petani dalam bentuk yang bisa dipakai.
+      Kami membangun WarsaTani sebagai jembatan antara data resmi (BMKG, BPS, Kemendag) dan
+      kearifan lokal petani senior, lalu mengemasnya jadi satu rekomendasi yang sederhana dan bisa
+      langsung ditindaklanjuti.
+    </p>
+
+    <div class="about-mission-list" id="about-mission-list">
+      <div class="about-mission-item">
+        <div class="about-mission-icon">🎯</div>
+        <div>
+          <div class="about-mission-title" data-cms-key="about_mission_1_title">Misi Kami</div>
+          <div class="about-mission-desc" data-cms-key="about_mission_1_desc">
+            Menurunkan risiko gagal panen dan rugi jual dengan rekomendasi berbasis data yang mudah dipahami.
+          </div>
+        </div>
+      </div>
+      <div class="about-mission-item">
+        <div class="about-mission-icon">🤝</div>
+        <div>
+          <div class="about-mission-title" data-cms-key="about_mission_2_title">Cara Kami Bekerja</div>
+          <div class="about-mission-desc" data-cms-key="about_mission_2_desc">
+            Menggabungkan data resmi pemerintah dengan wawancara langsung bersama petani senior di tiap daerah.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats" id="about-stats">
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="about_stat_1_value">4</div>
+        <div class="about-stat-label" data-cms-key="about_stat_1_label">Sumber Data Resmi</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="about_stat_2_value">0–100</div>
+        <div class="about-stat-label" data-cms-key="about_stat_2_label">Skala Skor Komoditas</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-value" data-cms-key="about_stat_3_value">7</div>
+        <div class="about-stat-label" data-cms-key="about_stat_3_label">Hari Rencana Mingguan</div>
+      </div>
+    </div>
+  </div>
+</section>

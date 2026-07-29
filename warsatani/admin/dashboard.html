@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WarsaTani — Admin CMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div class="login-screen" id="login-screen">
+  <form class="login-card" id="login-form">
+    <div class="login-logo">Warsa<span>Tani</span> <span class="login-tag">Admin</span></div>
+    <p class="login-sub">Masuk untuk mengelola konten landing page</p>
+
+    <label class="field-label">Email</label>
+    <input class="field-input" type="email" id="login-email" placeholder="admin@warsatani.id" required autocomplete="username"/>
+
+    <label class="field-label">Password</label>
+    <input class="field-input" type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password"/>
+
+    <div class="login-error" id="login-error"></div>
+
+    <button class="btn-primary" type="submit" id="login-btn" style="width:100%;justify-content:center">Masuk</button>
+  </form>
+</div>
+
+<!-- ================= DASHBOARD SHELL ================= -->
+<div class="dashboard-shell" id="dashboard-shell" style="display:none">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">Warsa<span>Tani</span></div>
+    <div class="sidebar-tag">Content Management System</div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" data-tab="hero">🏠 Hero Section</button>
+      <button class="sidebar-link" data-tab="about">🌾 About Section</button>
+      <button class="sidebar-link" data-tab="problem">📉 Problem Section</button>
+      <button class="sidebar-link" data-tab="how">🧭 Cara Kerja</button>
+      <button class="sidebar-link" data-tab="features">✨ Fitur Unggulan</button>
+      <button class="sidebar-link" data-tab="local">🧓 Kearifan Lokal</button>
+      <button class="sidebar-link" data-tab="pricing">💳 Harga</button>
+      <button class="sidebar-link" data-tab="cta">📣 CTA Banner</button>
+      <button class="sidebar-link" data-tab="footer">📄 Footer</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-user">—</div>
+      <button class="btn-logout" id="logout-btn">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <!-- ---------- TAB: HERO ---------- -->
+    <section class="tab-panel active" id="tab-hero">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Hero Section</h1>
+          <p class="panel-desc">Konten paling atas landing page — judul, sub-teks, dan tombol CTA.</p>
+        </div>
+        <button class="btn-primary" id="save-hero-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-group">
+          <label class="field-label">Badge Text</label>
+          <input class="field-input" id="hero-badge_text"/>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Judul Baris 1</label>
+            <input class="field-input" id="hero-heading_line1"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul Baris 2 (italic/aksen)</label>
+            <input class="field-input" id="hero-heading_line2"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sub-teks</label>
+          <textarea class="field-textarea" id="hero-subtext" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Teks Tombol Utama</label>
+            <input class="field-input" id="hero-cta_primary_text"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Teks Tombol Sekunder</label>
+            <input class="field-input" id="hero-cta_secondary_text"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Teks Trust (bawah tombol)</label>
+          <input class="field-input" id="hero-trust_text"/>
+        </div>
+      </div>
+      <div class="save-status" id="hero-status"></div>
+    </section>
+
+    <!-- ---------- TAB: ABOUT ---------- -->
+    <section class="tab-panel" id="tab-about">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">About Section — "Tentang WarsaTani"</h1>
+          <p class="panel-desc">Section yang tampil setelah Hero Section.</p>
+        </div>
+        <button class="btn-primary" id="save-about-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-group">
+          <label class="field-label">Gambar About Section</label>
+          <input type="hidden" id="about-image_url"/>
+          <div class="image-uploader">
+            <img id="about-image-preview" class="image-preview" src="" alt="Preview"/>
+            <div>
+              <input type="file" id="about-image-input" accept="image/*"/>
+              <div class="field-hint">Format JPG/PNG, disimpan ke Supabase Storage bucket "landing-assets".</div>
+              <div class="upload-status" id="about-upload-status"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Tag Badge</label>
+            <input class="field-input" id="about-tag_text"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul</label>
+            <input class="field-input" id="about-title"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Deskripsi</label>
+          <textarea class="field-textarea" id="about-description" rows="4"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Angka Badge Foto</label>
+            <input class="field-input" id="about-badge_number"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Label Badge Foto</label>
+            <input class="field-input" id="about-badge_label"/>
+          </div>
+        </div>
+
+        <div class="field-divider">Misi 1</div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Judul Misi 1</label>
+            <input class="field-input" id="about-mission_1_title"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Deskripsi Misi 1</label>
+            <input class="field-input" id="about-mission_1_desc"/>
+          </div>
+        </div>
+
+        <div class="field-divider">Misi 2</div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Judul Misi 2</label>
+            <input class="field-input" id="about-mission_2_title"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Deskripsi Misi 2</label>
+            <input class="field-input" id="about-mission_2_desc"/>
+          </div>
+        </div>
+
+        <div class="field-divider">Statistik</div>
+        <div class="field-row field-row-3">
+          <div class="field-group">
+            <label class="field-label">Stat 1</label>
+            <input class="field-input" id="about-stat_1_value" placeholder="Nilai"/>
+            <input class="field-input" id="about-stat_1_label" placeholder="Label" style="margin-top:6px"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Stat 2</label>
+            <input class="field-input" id="about-stat_2_value" placeholder="Nilai"/>
+            <input class="field-input" id="about-stat_2_label" placeholder="Label" style="margin-top:6px"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Stat 3</label>
+            <input class="field-input" id="about-stat_3_value" placeholder="Nilai"/>
+            <input class="field-input" id="about-stat_3_label" placeholder="Label" style="margin-top:6px"/>
+          </div>
+        </div>
+      </div>
+      <div class="save-status" id="about-status"></div>
+    </section>
+
+    <!-- ---------- TAB: PROBLEM ---------- -->
+    <section class="tab-panel" id="tab-problem">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Problem Section</h1>
+          <p class="panel-desc">"Kenapa petani masih sering rugi?" — 4 kartu masalah.</p>
+        </div>
+        <button class="btn-primary" id="save-problem-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Judul (bagian normal)</label>
+            <input class="field-input" id="problem-title_pre"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul (bagian ditonjolkan/hijau)</label>
+            <input class="field-input" id="problem-title_highlight"/>
+          </div>
+        </div>
+        <div class="field-divider">Kartu Masalah</div>
+        <div class="repeater" id="problem-cards"></div>
+        <button type="button" class="btn-add-item" data-add="problem-cards" data-template="problem">+ Tambah Kartu</button>
+      </div>
+      <div class="save-status" id="problem-status"></div>
+    </section>
+
+    <!-- ---------- TAB: HOW IT WORKS ---------- -->
+    <section class="tab-panel" id="tab-how">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Cara Kerja</h1>
+          <p class="panel-desc">Section 3 langkah penggunaan WarsaTani.</p>
+        </div>
+        <button class="btn-primary" id="save-how-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Tag Badge</label>
+            <input class="field-input" id="how-tag"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul</label>
+            <input class="field-input" id="how-title"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sub-judul</label>
+          <input class="field-input" id="how-subtitle"/>
+        </div>
+        <div class="field-divider">Langkah</div>
+        <div class="repeater" id="how-steps"></div>
+        <button type="button" class="btn-add-item" data-add="how-steps" data-template="how">+ Tambah Langkah</button>
+      </div>
+      <div class="save-status" id="how-status"></div>
+    </section>
+
+    <!-- ---------- TAB: FEATURES ---------- -->
+    <section class="tab-panel" id="tab-features">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Fitur Unggulan</h1>
+          <p class="panel-desc">Grid kartu fitur. Field "Key" menghubungkan kartu ke modal detail fitur di landing page.</p>
+        </div>
+        <button class="btn-primary" id="save-features-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Tag Badge</label>
+            <input class="field-input" id="features-tag"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul</label>
+            <input class="field-input" id="features-title"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sub-judul</label>
+          <input class="field-input" id="features-subtitle"/>
+        </div>
+        <div class="field-divider">Kartu Fitur</div>
+        <div class="repeater" id="features-items"></div>
+        <button type="button" class="btn-add-item" data-add="features-items" data-template="features">+ Tambah Fitur</button>
+      </div>
+      <div class="save-status" id="features-status"></div>
+    </section>
+
+    <!-- ---------- TAB: LOCAL WISDOM ---------- -->
+    <section class="tab-panel" id="tab-local">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Kearifan Lokal</h1>
+          <p class="panel-desc">Section pembeda WarsaTani — kutipan petani senior & lapisan data.</p>
+        </div>
+        <button class="btn-primary" id="save-local-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Tag Badge</label>
+            <input class="field-input" id="local-tag"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul</label>
+            <input class="field-input" id="local-title"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Deskripsi</label>
+          <textarea class="field-textarea" id="local-description" rows="3"></textarea>
+        </div>
+        <div class="field-divider">Kutipan Petani Senior</div>
+        <div class="field-group">
+          <label class="field-label">Isi Kutipan</label>
+          <textarea class="field-textarea" id="local-quote_text" rows="2"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sumber Kutipan</label>
+          <input class="field-input" id="local-quote_author"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Catatan Tambahan</label>
+          <textarea class="field-textarea" id="local-note_text" rows="2"></textarea>
+        </div>
+        <div class="field-divider">Kartu "Lapisan Data"</div>
+        <div class="field-group">
+          <label class="field-label">Judul Kartu</label>
+          <input class="field-input" id="local-layers_title"/>
+        </div>
+        <div class="repeater" id="local-layers"></div>
+        <button type="button" class="btn-add-item" data-add="local-layers" data-template="local">+ Tambah Lapisan</button>
+      </div>
+      <div class="save-status" id="local-status"></div>
+    </section>
+
+    <!-- ---------- TAB: PRICING ---------- -->
+    <section class="tab-panel" id="tab-pricing">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Harga</h1>
+          <p class="panel-desc">Paket harga WarsaTani. Tulis fitur satu per baris di kotak "Daftar Fitur".</p>
+        </div>
+        <button class="btn-primary" id="save-pricing-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Tag Badge</label>
+            <input class="field-input" id="pricing-tag"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Judul</label>
+            <input class="field-input" id="pricing-title"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sub-judul</label>
+          <input class="field-input" id="pricing-subtitle"/>
+        </div>
+        <div class="field-divider">Paket Harga</div>
+        <div class="repeater" id="pricing-tiers"></div>
+        <button type="button" class="btn-add-item" data-add="pricing-tiers" data-template="pricing">+ Tambah Paket</button>
+      </div>
+      <div class="save-status" id="pricing-status"></div>
+    </section>
+
+    <!-- ---------- TAB: CTA ---------- -->
+    <section class="tab-panel" id="tab-cta">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">CTA Banner</h1>
+          <p class="panel-desc">Banner ajakan di bawah section Harga.</p>
+        </div>
+        <button class="btn-primary" id="save-cta-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-group">
+          <label class="field-label">Judul</label>
+          <input class="field-input" id="cta-title"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Sub-judul</label>
+          <input class="field-input" id="cta-subtitle"/>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Teks Tombol</label>
+            <input class="field-input" id="cta-button_text"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Catatan Kaki</label>
+            <input class="field-input" id="cta-footnote"/>
+          </div>
+        </div>
+      </div>
+      <div class="save-status" id="cta-status"></div>
+    </section>
+
+    <!-- ---------- TAB: FOOTER ---------- -->
+    <section class="tab-panel" id="tab-footer">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Footer</h1>
+          <p class="panel-desc">Baris teks paling bawah landing page.</p>
+        </div>
+        <button class="btn-primary" id="save-footer-btn">💾 Simpan Perubahan</button>
+      </div>
+
+      <div class="form-card">
+        <div class="field-group">
+          <label class="field-label">Teks Footer</label>
+          <input class="field-input" id="footer-text"/>
+        </div>
+      </div>
+      <div class="save-status" id="footer-status"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="../assets/js/dashboard.js"></script>
+</body>
+</html>

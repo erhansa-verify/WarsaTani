@@ -1,0 +1,102 @@
+/* =====================================================================
+   ABOUT SECTION — "Tentang WarsaTani"
+   Menggunakan CSS variables global dari :root index.html:
+   --green --green-light --green-mid --green-dark --amber --amber-light
+   --gray --gray-light --gray-dark --border --font-head --font-body
+   Catatan: aturan yang sama juga di-embed langsung di dalam <style>
+   index.html supaya landing page tetap tampil benar walau file CSS
+   eksternal ini gagal ter-load (mis. saat dibuka dari preview yang
+   tidak menyajikan struktur folder).
+===================================================================== */
+
+.about-section{
+  padding:80px 5vw;
+  background:#fff;
+  display:grid;
+  grid-template-columns:0.85fr 1fr;
+  gap:56px;
+  align-items:center;
+}
+
+/* ── VISUAL SIDE ── */
+.about-visual{position:relative}
+
+/* .about-image sekarang berupa <div> (bukan <img>) dengan background-image.
+   Ini disengaja: kalau URL foto gagal dimuat (mis. tanpa akses internet
+   di preview, atau admin belum unggul foto), kartu tetap tampil rapi
+   berkat gradient + ilustrasi SVG fallback di dalamnya — tidak pernah
+   terlihat "kosong/patah" seperti <img> yang gagal load. */
+.about-image{
+  width:100%;
+  height:420px;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  box-shadow:0 16px 48px rgba(59,109,17,.13);
+  position:relative;
+  overflow:hidden;
+  background-color:var(--green-light);
+  background-image:linear-gradient(155deg,var(--green-light) 0%,#f6faf0 55%,#fff 100%);
+  background-size:cover;
+  background-position:center;
+}
+.about-image-illustration{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+
+.about-visual-badge{
+  position:absolute;top:16px;left:16px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  color:var(--green-dark);font-size:12px;font-weight:700;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--border);
+  font-family:var(--font-head);
+}
+.about-image-badge{
+  position:absolute;bottom:-22px;right:-16px;z-index:2;
+  background:var(--green);color:#fff;
+  border-radius:16px;padding:16px 20px;
+  box-shadow:0 12px 30px rgba(59,109,17,.35);
+  text-align:center;min-width:120px;
+}
+.about-image-badge-num{font-size:24px;font-weight:900;font-family:var(--font-head);line-height:1}
+.about-image-badge-label{font-size:11px;margin-top:4px;opacity:.9;line-height:1.4}
+
+/* ── CONTENT SIDE ── */
+.about-content{padding-left:8px}
+
+.about-mission-list{margin:24px 0}
+.about-mission-item{
+  display:flex;gap:14px;align-items:flex-start;
+  margin-bottom:16px;padding-bottom:16px;
+  border-bottom:1px solid var(--gray-light);
+}
+.about-mission-item:last-child{margin:0;padding:0;border:none}
+.about-mission-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.about-mission-title{font-size:14px;font-weight:700;color:var(--green-dark);margin-bottom:3px;font-family:var(--font-head)}
+.about-mission-desc{font-size:13px;color:var(--gray);line-height:1.6}
+
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:28px;
+  padding-top:24px;border-top:1px solid var(--border);
+}
+.about-stat-value{font-size:26px;font-weight:900;color:var(--green);font-family:var(--font-head);letter-spacing:-.3px}
+.about-stat-label{font-size:11px;color:var(--gray);margin-top:2px;line-height:1.4}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .about-section{grid-template-columns:1fr;gap:40px}
+  .about-image{height:320px}
+}
+@media(max-width:768px){
+  .about-section{padding:56px 5vw 72px}
+  .about-image-badge{right:8px;bottom:-18px;padding:12px 16px}
+  .about-stats{grid-template-columns:1fr 1fr;row-gap:20px}
+}
+@media(max-width:480px){
+  .about-stats{grid-template-columns:1fr}
+}
